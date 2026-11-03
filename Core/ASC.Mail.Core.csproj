@@ -35,62 +35,67 @@
 	<ItemGroup>
 		<PackageReference Include="Amazon.Extensions.S3.Encryption" Version="2.0.3" />
 		<PackageReference Include="Autofac.Extensions.DependencyInjection" Version="8.0.0" />
-		<PackageReference Include="Microsoft.Extensions.Hosting.Systemd" Version="7.0.0" />
-		<PackageReference Include="Grpc.Tools" Version="2.51.0">
+		<PackageReference Include="Microsoft.Extensions.Hosting.Systemd" Version="8.0.1" />
+		<PackageReference Include="Grpc.Tools" Version="2.85.0">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="HtmlAgilityPack" Version="1.11.46" />
-		<PackageReference Include="Ical.Net" Version="4.2.0" />
-		<PackageReference Include="MailKit" Version="3.4.3" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.26" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="7.0.0" />
-		<PackageReference Include="Microsoft.Graph.Core" Version="2.0.14" />
-		<PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="7.0.3" />
-		<PackageReference Include="MimeKit" Version="3.4.3" />
-		<PackageReference Include="RestSharp" Version="109.0.1" />
-		<PackageReference Include="SharpZipLib" Version="1.4.1" />
-		<PackageReference Include="System.Text.Encoding.CodePages" Version="7.0.0" />
+		<PackageReference Include="HtmlAgilityPack" Version="1.13.1" />
+		<PackageReference Include="Ical.Net" Version="4.3.1" />
+		<PackageReference Include="MailKit" Version="4.17.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.33" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="8.0.1" />
+		<PackageReference Include="Microsoft.Graph.Core" Version="2.0.15" />
+		<PackageReference Include="MimeKit" Version="4.17.0" />
+		<PackageReference Include="RestSharp" Version="114.1.0" />
+		<PackageReference Include="SharpZipLib" Version="1.4.2" />
+		<PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
 		<PackageReference Include="Ude.NetStandard" Version="1.2.0" />
-		<PackageReference Include="Microsoft.Extensions.Hosting.Systemd" Version="7.0.0" />
-		<PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="7.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.1" />
 		<PackageReference Include="ARSoft.Tools.NetStandard.DXSdata" Version="1.0.0" />
 		<PackageReference Include="Autofac.Configuration" Version="6.0.0" />
 		<PackageReference Include="AutoMapper" Version="12.0.1" />
-		<PackageReference Include="Confluent.Kafka" Version="2.0.2" />
-		<PackageReference Include="Google.Protobuf" Version="3.21.12" />
-		<PackageReference Include="JWT" Version="10.0.1" />
-		<PackageReference Include="log4net" Version="2.0.15" />
-		<PackageReference Include="Microsoft.AspNetCore.Cryptography.KeyDerivation" Version="7.0.2" />
+		<PackageReference Include="Confluent.Kafka" Version="2.16.0" />
+		<PackageReference Include="Google.Protobuf" Version="3.36.2" />
+		<PackageReference Include="JWT" Version="10.1.1" />
+		<PackageReference Include="Microsoft.AspNetCore.Cryptography.KeyDerivation" Version="8.0.33" />
 		<PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.2.5" />
 		<PackageReference Include="Microsoft.Extensions.Caching.Abstractions" Version="8.0.0" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="7.0.0" />
-		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="8.0.0" />
-		<PackageReference Include="Microsoft.Windows.Compatibility" Version="7.0.0" />
-		<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.0" />
-		<PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="8.0.1" />
+		<PackageReference Include="Microsoft.Windows.Compatibility" Version="7.0.6" />
+		<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 		<PackageReference Include="NVelocity" Version="1.2.0" />
 		<PackageReference Include="System.Runtime.Loader" Version="4.3.0" />
-		<PackageReference Include="AWSSDK.Core" Version="3.7.103.23" />
-		<PackageReference Include="AWSSDK.SimpleEmail" Version="3.7.100.61" />
-		<PackageReference Include="EntityFramework" Version="6.4.4" />
-		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.4" />
+		<PackageReference Include="AWSSDK.Core" Version="3.7.501.1" />
+		<PackageReference Include="AWSSDK.SimpleEmail" Version="3.7.502.58" />
+		<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.11" />
 		<PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="8.0.3" />
 		<PackageReference Include="Telegram.Bot" Version="18.0.0" />
-		<PackageReference Include="AWSSDK.CloudFront" Version="3.7.103.15" />
-		<PackageReference Include="AWSSDK.S3" Version="3.7.101.61" />
-		<PackageReference Include="Google.Api.Gax" Version="4.3.0" />
-		<PackageReference Include="Google.Api.Gax.Rest" Version="4.3.0" />
-		<PackageReference Include="Google.Apis.Auth" Version="1.59.0" />
-		<PackageReference Include="Google.Apis.Core" Version="1.59.0" />
-		<PackageReference Include="Google.Apis.Storage.v1" Version="1.59.0.2742" />
-		<PackageReference Include="Google.Cloud.Storage.V1" Version="4.2.0" />
+		<PackageReference Include="AWSSDK.CloudFront" Version="3.7.510.21" />
+		<PackageReference Include="AWSSDK.S3" Version="3.7.511.8" />
+		<PackageReference Include="Google.Api.Gax" Version="4.15.2" />
+		<PackageReference Include="Google.Api.Gax.Rest" Version="4.15.2" />
+		<PackageReference Include="Google.Apis.Auth" Version="1.78.0" />
+		<PackageReference Include="Google.Apis.Core" Version="1.78.0" />
+		<PackageReference Include="Google.Apis.Storage.v1" Version="1.77.0.4299" />
+		<PackageReference Include="Google.Cloud.Storage.V1" Version="4.16.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Http.Features" Version="5.0.17" />
 		<PackageReference Include="openstack.net" Version="1.7.9" />
 		<PackageReference Include="DotNetOpenAuth.Ultimate" Version="4.3.4.13329" />
-		<PackageReference Include="Elasticsearch.Net" Version="7.10.0" />
-		<PackageReference Include="NEST" Version="7.10.0" />
-		<PackageReference Include="NLog" Version="5.1.1" />
+		<PackageReference Include="Elasticsearch.Net" Version="7.17.5" />
+		<PackageReference Include="NEST" Version="7.17.5" />
+		<PackageReference Include="NLog" Version="5.5.1" />
+		<!-- Explicit pins for vulnerable transitive dependencies -->
+		<PackageReference Include="Microsoft.Identity.Client" Version="4.92.0" />
+		<PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="6.36.0" />
+		<PackageReference Include="MySqlConnector" Version="2.6.2" />
+		<PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
+		<PackageReference Include="System.Formats.Asn1" Version="8.0.2" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="6.36.0" />
+		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="8.0.2" />
+		<PackageReference Include="System.Text.Json" Version="8.0.6" />
 	</ItemGroup>
 
 	<ItemGroup>
