@@ -83,7 +83,7 @@ namespace ASC.Mail.Tests
         /*[TearDown]
         public void CleanUp()
         {
-            if (TestUser == null || TestUser.ID == Guid.Empty)
+            if (TestUser == null || TestUser.Id == Guid.Empty)
                 return;
 
             using var scope = ServiceProvider.CreateScope();
@@ -96,7 +96,7 @@ namespace ASC.Mail.Tests
 
             // Remove TestUser profile
             var userManager = scope.ServiceProvider.GetService<UserManager>();
-            userManager.DeleteUser(TestUser.ID);
+            userManager.DeleteUser(TestUser.Id);
         }*/
 
         [Test]
@@ -109,7 +109,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -122,7 +122,7 @@ namespace ASC.Mail.Tests
 
             var success = factoryIndexer.TrySelectIds(i => i
                 .Where(s => s.Folder, (byte)FolderType.Inbox)
-                .Where(s => s.UserId, TestUser.ID.ToString()), out List<int> mailIds);
+                .Where(s => s.UserId, TestUser.Id.ToString()), out List<int> mailIds);
 
             Assert.AreEqual(true, success);
             Assert.AreEqual(1, mailIds.Count);
@@ -139,7 +139,7 @@ namespace ASC.Mail.Tests
 
 
             success = factoryIndexer.TrySelect(i => i
-                .Where(s => s.UserId, TestUser.ID.ToString()), out IReadOnlyCollection<MailMail> wrappers);
+                .Where(s => s.UserId, TestUser.Id.ToString()), out IReadOnlyCollection<MailMail> wrappers);
 
             Assert.AreEqual(true, success);
             Assert.AreEqual(1, wrappers.Count);
@@ -178,7 +178,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -191,7 +191,7 @@ namespace ASC.Mail.Tests
 
             var success = factoryIndexer.TrySelectIds(i => i
                 .Where(s => s.Folder, (byte)FolderType.UserFolder)
-                .Where(s => s.UserId, TestUser.ID.ToString()), out List<int> mailIds);
+                .Where(s => s.UserId, TestUser.Id.ToString()), out List<int> mailIds);
 
             Assert.AreEqual(true, success);
             Assert.AreEqual(1, mailIds.Count);
@@ -210,14 +210,14 @@ namespace ASC.Mail.Tests
                 new MailMail
                 {
                     Id = MailMail.Id,
-                    UserFolders = new List<MailUserFolder>()
+                    UserFolders = new List<MailUserFolderXMail>()
                 },
                 UpdateAction.Replace,
                 w => w.UserFolders.ToList());
 
 
             success = factoryIndexer.TrySelect(i => i
-                .Where(s => s.UserId, TestUser.ID.ToString()), out IReadOnlyCollection<MailMail> wrappers);
+                .Where(s => s.UserId, TestUser.Id.ToString()), out IReadOnlyCollection<MailMail> wrappers);
 
             Assert.AreEqual(true, success);
             Assert.AreEqual(1, wrappers.Count);
@@ -256,7 +256,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -269,15 +269,15 @@ namespace ASC.Mail.Tests
 
             var success = factoryIndexer.TrySelectIds(i => i
                 .Where(s => s.Folder, (byte)FolderType.Inbox)
-                .Where(s => s.UserId, TestUser.ID.ToString()), out List<int> mailIds);
+                .Where(s => s.UserId, TestUser.Id.ToString()), out List<int> mailIds);
 
             Assert.AreEqual(true, success);
             Assert.AreEqual(1, mailIds.Count);
             Assert.AreEqual(MailMail.Id, mailIds[0]);
 
-            var newUserFolder = new MailUserFolder
+            var newUserFolder = new MailUserFolderXMail
             {
-                Id = 1
+                IdFolder = 1
             };
 
             factoryIndexer.Update(
@@ -293,14 +293,14 @@ namespace ASC.Mail.Tests
                 new MailMail
                 {
                     Id = MailMail.Id,
-                    UserFolders = new List<MailUserFolder> { newUserFolder }
+                    UserFolders = new List<MailUserFolderXMail> { newUserFolder }
                 },
                 UpdateAction.Replace,
                 w => w.UserFolders.ToList());
 
 
             success = factoryIndexer.TrySelect(i => i
-                .Where(s => s.UserId, TestUser.ID.ToString()), out IReadOnlyCollection<MailMail> wrappers);
+                .Where(s => s.UserId, TestUser.Id.ToString()), out IReadOnlyCollection<MailMail> wrappers);
 
             Assert.AreEqual(true, success);
             Assert.AreEqual(1, wrappers.Count);
@@ -328,7 +328,7 @@ namespace ASC.Mail.Tests
             Assert.AreEqual(FolderType.UserFolder, (FolderType)wrapper.Folder);
 
             var userFolder = wrapper.UserFolders.First();
-            Assert.AreEqual(newUserFolder.Id, userFolder.Id);
+            Assert.AreEqual(newUserFolder.IdFolder, userFolder.IdFolder);
         }
 
         [Test]
@@ -341,7 +341,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -361,7 +361,7 @@ namespace ASC.Mail.Tests
 
             var success = factoryIndexer.TrySelect(i => i
                 .Where(s => s.Folder, (byte)FolderType.Inbox)
-                .Where(s => s.UserId, TestUser.ID.ToString()), out IReadOnlyCollection<MailMail> wrappers);
+                .Where(s => s.UserId, TestUser.Id.ToString()), out IReadOnlyCollection<MailMail> wrappers);
 
             Assert.AreEqual(true, success);
             Assert.AreEqual(1, wrappers.Count);
@@ -380,7 +380,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -393,7 +393,7 @@ namespace ASC.Mail.Tests
 
             var success = factoryIndexer.TrySelect(i => i
                 .Where(s => s.Folder, (byte)FolderType.Inbox)
-                .Where(s => s.UserId, TestUser.ID.ToString()), out IReadOnlyCollection<MailMail> wrappers);
+                .Where(s => s.UserId, TestUser.Id.ToString()), out IReadOnlyCollection<MailMail> wrappers);
 
             Assert.AreEqual(true, success);
             Assert.AreEqual(1, wrappers.Count);
@@ -407,11 +407,11 @@ namespace ASC.Mail.Tests
                 new MailMail
                 {
                     Id = MailMail.Id,
-                    Tags = new List<MailTag>
+                    Tags = new List<MailTagMail>
                     {
-                        new MailTag
+                        new MailTagMail
                         {
-                            Id = tag_id
+                            IdTag = tag_id
                         }
                     }
                 },
@@ -420,7 +420,7 @@ namespace ASC.Mail.Tests
 
             success = factoryIndexer.TrySelect(i => i
                 .Where(s => s.Folder, (byte)FolderType.Inbox)
-                .Where(s => s.UserId, TestUser.ID.ToString()), out wrappers);
+                .Where(s => s.UserId, TestUser.Id.ToString()), out wrappers);
 
             Assert.AreEqual(true, success);
             Assert.AreEqual(1, wrappers.Count);
@@ -429,7 +429,7 @@ namespace ASC.Mail.Tests
             Assert.AreEqual(1, wrapper.Tags.Count);
 
             var tag = wrapper.Tags.First();
-            Assert.AreEqual(tag_id, tag.Id);
+            Assert.AreEqual(tag_id, tag.IdTag);
         }
 
         [Test]
@@ -442,7 +442,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -462,7 +462,7 @@ namespace ASC.Mail.Tests
 
             var success = factoryIndexer.TrySelect(i => i
                 .Where(s => s.Folder, (byte)FolderType.Inbox)
-                .Where(s => s.UserId, TestUser.ID.ToString()), out IReadOnlyCollection<MailMail> wrappers);
+                .Where(s => s.UserId, TestUser.Id.ToString()), out IReadOnlyCollection<MailMail> wrappers);
 
             Assert.AreEqual(true, success);
             Assert.AreEqual(1, wrappers.Count);
@@ -476,11 +476,11 @@ namespace ASC.Mail.Tests
                 new MailMail
                 {
                     Id = MailMail.Id,
-                    Tags = new List<MailTag>
+                    Tags = new List<MailTagMail>
                     {
-                        new MailTag
+                        new MailTagMail
                         {
-                            Id = tag_id
+                            IdTag = tag_id
                         }
                     }
                 },
@@ -489,14 +489,14 @@ namespace ASC.Mail.Tests
 
             success = factoryIndexer.TrySelect(i => i
                 .Where(s => s.Folder, (byte)FolderType.Inbox)
-                .Where(s => s.UserId, TestUser.ID.ToString()), out wrappers);
+                .Where(s => s.UserId, TestUser.Id.ToString()), out wrappers);
 
             Assert.AreEqual(true, success);
             Assert.AreEqual(1, wrappers.Count);
 
             wrapper = wrappers.First();
             Assert.AreEqual(2, wrapper.Tags.Count);
-            Assert.AreEqual(false, wrapper.Tags.Any(t => t.Id == tag_id));
+            Assert.AreEqual(false, wrapper.Tags.Any(t => t.IdTag == tag_id));
         }
 
         [Test]
@@ -509,7 +509,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -529,7 +529,7 @@ namespace ASC.Mail.Tests
 
             var success = factoryIndexer.TrySelect(i => i
                 .Where(s => s.Folder, (byte)FolderType.Inbox)
-                .Where(s => s.UserId, TestUser.ID.ToString()), out IReadOnlyCollection<MailMail> wrappers);
+                .Where(s => s.UserId, TestUser.Id.ToString()), out IReadOnlyCollection<MailMail> wrappers);
 
             Assert.AreEqual(true, success);
             Assert.AreEqual(1, wrappers.Count);
@@ -541,14 +541,14 @@ namespace ASC.Mail.Tests
                 new MailMail
                 {
                     Id = MailMail.Id,
-                    Tags = new List<MailTag>()
+                    Tags = new List<MailTagMail>()
                 },
                 UpdateAction.Replace,
                 w => w.Tags.ToList());
 
             success = factoryIndexer.TrySelect(i => i
                 .Where(s => s.Folder, (byte)FolderType.Inbox)
-                .Where(s => s.UserId, TestUser.ID.ToString()), out wrappers);
+                .Where(s => s.UserId, TestUser.Id.ToString()), out wrappers);
 
             Assert.AreEqual(true, success);
             Assert.AreEqual(1, wrappers.Count);
@@ -573,7 +573,7 @@ namespace ASC.Mail.Tests
             {
                 Id = 1,
                 TenantId = CURRENT_TENANT,
-                UserId = TestUser.ID.ToString(),
+                UserId = TestUser.Id.ToString(),
                 FromText = from,
                 ToText = to,
                 Cc = cc,
@@ -589,21 +589,21 @@ namespace ASC.Mail.Tests
                 ChainId = chain_id,
                 ChainDate = now,
                 Tags = tagIds == null || !tagIds.Any()
-                    ? new List<MailTag>()
-                    : tagIds.ConvertAll(tId => new MailTag
+                    ? new List<MailTagMail>()
+                    : tagIds.ConvertAll(tId => new MailTagMail
                     {
-                        Id = tId,
-                        TenantId = CURRENT_TENANT
+                        IdTag = tId,
+                        Tenant = CURRENT_TENANT
                     }),
                 UserFolders = inUserFolder
-                    ? new List<MailUserFolder>
+                    ? new List<MailUserFolderXMail>
                     {
-                        new MailUserFolder
+                        new MailUserFolderXMail
                         {
-                            Id = 1
+                            IdFolder = 1
                         }
                     }
-                    : new List<MailUserFolder>(),
+                    : new List<MailUserFolderXMail>(),
                 LastModifiedOn = now
             };
 

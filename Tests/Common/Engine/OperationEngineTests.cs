@@ -75,13 +75,13 @@
 
 //            TestUser = TestHelper.CreateNewRandomEmployee();
 
-//            SecurityContext.AuthenticateMe(TestUser.ID);
+//            SecurityContext.AuthenticateMe(TestUser.Id);
 
-//            Factory = new EngineFactory(CURRENT_TENANT, TestUser.ID.ToString());
+//            Factory = new EngineFactory(CURRENT_TENANT, TestUser.Id.ToString());
 
 //            var mailboxSettings = Factory.MailBoxSettingEngine.GetMailBoxSettings(DOMAIN);
 
-//            var testMailboxes = mailboxSettings.ToMailboxList(TestUser.Email, PASSWORD, CURRENT_TENANT, TestUser.ID.ToString());
+//            var testMailboxes = mailboxSettings.ToMailboxList(TestUser.Email, PASSWORD, CURRENT_TENANT, TestUser.Id.ToString());
 
 //            TestMailbox = testMailboxes.FirstOrDefault();
 
@@ -94,23 +94,23 @@
 //        [TearDown]
 //        public void CleanUp()
 //        {
-//            if (TestUser == null || TestUser.ID == Guid.Empty)
+//            if (TestUser == null || TestUser.Id == Guid.Empty)
 //                return;
 
 //            CoreContext.TenantManager.SetCurrentTenant(CURRENT_TENANT);
 
 //            SecurityContext.AuthenticateMe(ASC.Core.Configuration.Constants.CoreSystem);
 
-//            CoreContext.UserManager.DeleteUser(TestUser.ID);
+//            CoreContext.UserManager.DeleteUser(TestUser.Id);
 
 //            var eraser = Factory.MailGarbageEngine;
 
-//            eraser.ClearUserMail(TestUser.ID, CoreContext.TenantManager.GetCurrentTenant());
+//            eraser.ClearUserMail(TestUser.Id, CoreContext.TenantManager.GetCurrentTenant());
 //        }
 
 //        private HttpWebRequest CreateWebRequest(string url)
 //        {
-//            var authenticationCookie = SecurityContext.AuthenticateMe(TestUser.ID);
+//            var authenticationCookie = SecurityContext.AuthenticateMe(TestUser.Id);
 
 //            var httpRequest = (HttpWebRequest)WebRequest.Create(url);
 //            httpRequest.AllowAutoRedirect = true;

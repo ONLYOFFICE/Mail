@@ -289,7 +289,7 @@ namespace ASC.Mail.Tests
                     fileId = index,
                     fileNumber = index,
                     tenant = CURRENT_TENANT,
-                    user = TestUser.ID.ToString(),
+                    user = TestUser.Id.ToString(),
                     mailboxId = TestMailbox.MailBoxId,
                     data = Encoding.UTF8.GetBytes("Test"),
                     size = 100000,

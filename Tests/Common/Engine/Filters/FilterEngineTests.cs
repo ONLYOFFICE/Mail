@@ -83,7 +83,7 @@ namespace ASC.Mail.Tests
         /*[TearDown]
         public void CleanUp()
         {
-            if (TestUser == null || TestUser.ID == Guid.Empty)
+            if (TestUser == null || TestUser.Id == Guid.Empty)
                 return;
 
             using var scope = ServiceProvider.CreateScope();
@@ -96,7 +96,7 @@ namespace ASC.Mail.Tests
 
             // Remove TestUser profile
             var userManager = scope.ServiceProvider.GetService<UserManager>();
-            userManager.DeleteUser(TestUser.ID);
+            userManager.DeleteUser(TestUser.Id);
 
             // Clear TestUser mail index
             var factoryIndexer = scope.ServiceProvider.GetService<FactoryIndexer<MailMail>>();
@@ -104,11 +104,11 @@ namespace ASC.Mail.Tests
 
             var t = scope.ServiceProvider.GetService<MailWrapper>();
             if (factoryIndexerHelper.Support(t))
-                factoryIndexer.DeleteAsync(s => s.Where(m => m.UserId, TestUser.ID)).Wait();
+                factoryIndexer.DeleteAsync(s => s.Where(m => m.UserId, TestUser.Id)).Wait();
 
             // Clear TestUser mail data
             var mailGarbageEngine = scope.ServiceProvider.GetService<MailGarbageEngine>();
-            mailGarbageEngine.ClearUserMail(TestUser.ID, tenantManager.GetCurrentTenant());
+            mailGarbageEngine.ClearUserMail(TestUser.Id, tenantManager.GetCurrentTenant());
         }*/
 
         [Test]
@@ -121,7 +121,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             var filterEngine = scope.ServiceProvider.GetService<FilterEngine>();
 
@@ -137,7 +137,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             var filterEngine = scope.ServiceProvider.GetService<FilterEngine>();
 
@@ -221,7 +221,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             var filterEngine = scope.ServiceProvider.GetService<FilterEngine>();
 
@@ -243,7 +243,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             var filterEngine = scope.ServiceProvider.GetService<FilterEngine>();
 
@@ -264,7 +264,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             var filterEngine = scope.ServiceProvider.GetService<FilterEngine>();
 
@@ -299,7 +299,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             var filterEngine = scope.ServiceProvider.GetService<FilterEngine>();
 
@@ -323,7 +323,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             var filterEngine = scope.ServiceProvider.GetService<FilterEngine>();
 
@@ -343,7 +343,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             var filterEngine = scope.ServiceProvider.GetService<FilterEngine>();
 

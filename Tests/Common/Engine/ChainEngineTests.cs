@@ -809,7 +809,7 @@ namespace ASC.Mail.Tests
 
             var mailboxSettings = MailBoxSettingEngine.GetMailBoxSettings(DOMAIN);
 
-            var testMailboxes = mailboxSettings.ToMailboxList("example@example.com", PASSWORD, CURRENT_TENANT, TestUser.ID.ToString());
+            var testMailboxes = mailboxSettings.ToMailboxList("example@example.com", PASSWORD, CURRENT_TENANT, TestUser.Id.ToString());
 
             var testMailbox2 = testMailboxes.FirstOrDefault();
 
@@ -1078,7 +1078,7 @@ namespace ASC.Mail.Tests
         {
             var mailboxSettings = MailBoxSettingEngine.GetMailBoxSettings(DOMAIN);
 
-            var testMailboxes = mailboxSettings.ToMailboxList("example@example.com", PASSWORD, CURRENT_TENANT, TestUser.ID.ToString());
+            var testMailboxes = mailboxSettings.ToMailboxList("example@example.com", PASSWORD, CURRENT_TENANT, TestUser.Id.ToString());
 
             var testMailbox2 = testMailboxes.FirstOrDefault();
 
@@ -1142,7 +1142,7 @@ namespace ASC.Mail.Tests
 
             Assert.AreEqual(true, chains.All(c => !c.Importance));
 
-            MessageEngine.SetConversationsImportanceFlags(CURRENT_TENANT, TestUser.ID.ToString(), true, new List<int> { id1 });
+            MessageEngine.SetConversationsImportanceFlags(CURRENT_TENANT, TestUser.Id.ToString(), true, new List<int> { id1 });
 
             message1 = MessageEngine.GetMessage(id1, new MailMessageData.Options());
 
@@ -1156,7 +1156,7 @@ namespace ASC.Mail.Tests
 
             Assert.AreEqual(true, chains.All(c => c.Importance));
 
-            MessageEngine.SetConversationsImportanceFlags(CURRENT_TENANT, TestUser.ID.ToString(), false, new List<int> { id2 });
+            MessageEngine.SetConversationsImportanceFlags(CURRENT_TENANT, TestUser.Id.ToString(), false, new List<int> { id2 });
 
             message1 = MessageEngine.GetMessage(id1, new MailMessageData.Options());
 
@@ -1170,7 +1170,7 @@ namespace ASC.Mail.Tests
 
             Assert.AreEqual(true, chains.All(c => !c.Importance));
 
-            MessageEngine.SetConversationsImportanceFlags(CURRENT_TENANT, TestUser.ID.ToString(), true, new List<int> { id2 });
+            MessageEngine.SetConversationsImportanceFlags(CURRENT_TENANT, TestUser.Id.ToString(), true, new List<int> { id2 });
 
             message1 = MessageEngine.GetMessage(id1, new MailMessageData.Options());
 
@@ -1184,7 +1184,7 @@ namespace ASC.Mail.Tests
 
             Assert.AreEqual(true, chains.All(c => c.Importance));
 
-            MessageEngine.SetConversationsImportanceFlags(CURRENT_TENANT, TestUser.ID.ToString(), false, new List<int> { id1 });
+            MessageEngine.SetConversationsImportanceFlags(CURRENT_TENANT, TestUser.Id.ToString(), false, new List<int> { id1 });
 
             message1 = MessageEngine.GetMessage(id1, new MailMessageData.Options());
 

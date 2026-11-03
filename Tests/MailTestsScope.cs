@@ -3,7 +3,7 @@ using ASC.Api.Core.Auth;
 using ASC.Api.Core.Middleware;
 using ASC.Common;
 using ASC.Core;
-using ASC.CRM.Core;
+using ASC.Files.Core.Security;
 using ASC.Mail.Configuration;
 using ASC.Mail.Core.Engine;
 using ASC.Mail.Core.Engine.Operations;

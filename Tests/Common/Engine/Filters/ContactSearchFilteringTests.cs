@@ -96,16 +96,16 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             var indexEngine = scope.ServiceProvider.GetService<IndexEngine>();
-            indexEngine.RemoveContacts(new List<int> { CONTACT_ID_1, CONTACT_ID_2, CONTACT_ID_3 }, CURRENT_TENANT, TestUser.ID);
+            indexEngine.RemoveContacts(new List<int> { CONTACT_ID_1, CONTACT_ID_2, CONTACT_ID_3 }, CURRENT_TENANT, TestUser.Id);
 
             securityContext.AuthenticateMe(ASC.Core.Configuration.Constants.CoreSystem);
 
             // Remove TestUser profile
             var userManager = scope.ServiceProvider.GetService<UserManager>();
-            userManager.DeleteUser(TestUser.ID);
+            userManager.DeleteUser(TestUser.Id);
         }*/
 
         [Test]
@@ -117,7 +117,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailContact>(false, scope.ServiceProvider))
                 return;
@@ -131,7 +131,7 @@ namespace ASC.Mail.Tests
             {
                 Id = CONTACT_ID_1,
                 TenantId = CURRENT_TENANT,
-                IdUser = TestUser.ID.ToString(),
+                IdUser = TestUser.Id.ToString(),
                 Name = "Test Contact Name",
                 Type = (int)ContactType.Personal,
                 Description = "Some test description",
@@ -141,7 +141,7 @@ namespace ASC.Mail.Tests
                     {
                         Id = 776,
                         TenantId = CURRENT_TENANT,
-                        IdUser = TestUser.ID.ToString(),
+                        IdUser = TestUser.Id.ToString(),
                         IdContact = CONTACT_ID_1,
                         Type = (int)ContactInfoType.Email,
                         Data = "qqq@test.ru",
@@ -158,7 +158,7 @@ namespace ASC.Mail.Tests
 
             var selector = new Selector<MailContact>(ServiceProvider)
                         .MatchAll(term)
-                        .Where(s => s.IdUser, TestUser.ID.ToString());
+                        .Where(s => s.IdUser, TestUser.Id.ToString());
 
 
             var success = factoryIndexer.TrySelectIds(s => selector, out List<int> ids);
@@ -178,7 +178,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailContact>(false, scope.ServiceProvider))
                 return;
@@ -192,7 +192,7 @@ namespace ASC.Mail.Tests
             {
                 Id = CONTACT_ID_1,
                 TenantId = CURRENT_TENANT,
-                IdUser = TestUser.ID.ToString(),
+                IdUser = TestUser.Id.ToString(),
                 Name = "Test Contact Name",
                 Type = (int)ContactType.Personal,
                 Description = "Some test description",
@@ -202,7 +202,7 @@ namespace ASC.Mail.Tests
                     {
                         Id = 776,
                         TenantId = CURRENT_TENANT,
-                        IdUser = TestUser.ID.ToString(),
+                        IdUser = TestUser.Id.ToString(),
                         IdContact = CONTACT_ID_1,
                         Type = (int)ContactInfoType.Email,
                         Data = "qqq@test.ru",
@@ -219,7 +219,7 @@ namespace ASC.Mail.Tests
 
             var selector = new Selector<MailContact>(ServiceProvider)
                         .MatchAll(term)
-                        .Where(s => s.IdUser, TestUser.ID.ToString());
+                        .Where(s => s.IdUser, TestUser.Id.ToString());
 
             var success = factoryIndexer.TrySelectIds(s => selector, out List<int> ids);
 
@@ -238,7 +238,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailContact>(false, scope.ServiceProvider))
                 return;
@@ -252,7 +252,7 @@ namespace ASC.Mail.Tests
             {
                 Id = CONTACT_ID_1,
                 TenantId = CURRENT_TENANT,
-                IdUser = TestUser.ID.ToString(),
+                IdUser = TestUser.Id.ToString(),
                 Name = "Test Contact Name",
                 Type = (int)ContactType.Personal,
                 Description = "Some test description",
@@ -262,7 +262,7 @@ namespace ASC.Mail.Tests
                     {
                         Id = 776,
                         TenantId = CURRENT_TENANT,
-                        IdUser = TestUser.ID.ToString(),
+                        IdUser = TestUser.Id.ToString(),
                         IdContact = CONTACT_ID_1,
                         Type = (int)ContactInfoType.Email,
                         Data = "qqq@test.ru",
@@ -279,7 +279,7 @@ namespace ASC.Mail.Tests
 
             var selector = new Selector<MailContact>(ServiceProvider)
                         .MatchAll(term)
-                        .Where(s => s.IdUser, TestUser.ID.ToString());
+                        .Where(s => s.IdUser, TestUser.Id.ToString());
 
             var success = factoryIndexer.TrySelectIds(s => selector, out List<int> ids);
 
@@ -298,7 +298,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailContact>(false, scope.ServiceProvider))
                 return;
@@ -312,7 +312,7 @@ namespace ASC.Mail.Tests
             {
                 Id = CONTACT_ID_1,
                 TenantId = CURRENT_TENANT,
-                IdUser = TestUser.ID.ToString(),
+                IdUser = TestUser.Id.ToString(),
                 Name = "Test Contact Name",
                 Type = (int)ContactType.Personal,
                 Description = "Some test description",
@@ -322,7 +322,7 @@ namespace ASC.Mail.Tests
                     {
                         Id = 1,
                         TenantId = CURRENT_TENANT,
-                        IdUser = TestUser.ID.ToString(),
+                        IdUser = TestUser.Id.ToString(),
                         IdContact = CONTACT_ID_1,
                         Type = (int)ContactInfoType.Email,
                         Data = "qqq@test.ru",
@@ -339,7 +339,7 @@ namespace ASC.Mail.Tests
             {
                 Id = CONTACT_ID_2,
                 TenantId = CURRENT_TENANT,
-                IdUser = TestUser.ID.ToString(),
+                IdUser = TestUser.Id.ToString(),
                 Name = "This is SPARTA",
                 Type = (int)ContactType.Personal,
                 Description = "Some test description",
@@ -349,7 +349,7 @@ namespace ASC.Mail.Tests
                     {
                         Id = 2,
                         TenantId = CURRENT_TENANT,
-                        IdUser = TestUser.ID.ToString(),
+                        IdUser = TestUser.Id.ToString(),
                         IdContact = CONTACT_ID_2,
                         Type = (int)ContactInfoType.Email,
                         Data = "qqq2@test.ru",
@@ -366,7 +366,7 @@ namespace ASC.Mail.Tests
 
             var selector = new Selector<MailContact>(ServiceProvider)
                         .MatchAll(term)
-                        .Where(s => s.IdUser, TestUser.ID.ToString());
+                        .Where(s => s.IdUser, TestUser.Id.ToString());
 
             var success = factoryIndexer.TrySelectIds(s => selector, out List<int> ids);
 
@@ -385,7 +385,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailContact>(false, scope.ServiceProvider))
                 return;
@@ -399,7 +399,7 @@ namespace ASC.Mail.Tests
             {
                 Id = CONTACT_ID_1,
                 TenantId = CURRENT_TENANT,
-                IdUser = TestUser.ID.ToString(),
+                IdUser = TestUser.Id.ToString(),
                 Name = "Test Contact Name",
                 Type = (int)ContactType.Personal,
                 Description = "Some test description",
@@ -409,7 +409,7 @@ namespace ASC.Mail.Tests
                     {
                         Id = 1,
                         TenantId = CURRENT_TENANT,
-                        IdUser = TestUser.ID.ToString(),
+                        IdUser = TestUser.Id.ToString(),
                         IdContact = CONTACT_ID_1,
                         Type = (int)ContactInfoType.Email,
                         Data = "qqq@test.ru",
@@ -426,7 +426,7 @@ namespace ASC.Mail.Tests
             {
                 Id = CONTACT_ID_2,
                 TenantId = CURRENT_TENANT,
-                IdUser = TestUser.ID.ToString(),
+                IdUser = TestUser.Id.ToString(),
                 Name = "This is SPARTA",
                 Type = (int)ContactType.Personal,
                 Description = "Some test description",
@@ -436,7 +436,7 @@ namespace ASC.Mail.Tests
                     {
                         Id = 2,
                         TenantId = CURRENT_TENANT,
-                        IdUser = TestUser.ID.ToString(),
+                        IdUser = TestUser.Id.ToString(),
                         IdContact = CONTACT_ID_2,
                         Type = (int)ContactInfoType.Email,
                         Data = "qqq2@test.ru",
@@ -453,7 +453,7 @@ namespace ASC.Mail.Tests
             {
                 Id = CONTACT_ID_3,
                 TenantId = CURRENT_TENANT,
-                IdUser = TestUser.ID.ToString(),
+                IdUser = TestUser.Id.ToString(),
                 Name = "This is TROY",
                 Type = (int)ContactType.Personal,
                 Description = "Troy is the best",
@@ -463,7 +463,7 @@ namespace ASC.Mail.Tests
                     {
                         Id = 2,
                         TenantId = CURRENT_TENANT,
-                        IdUser = TestUser.ID.ToString(),
+                        IdUser = TestUser.Id.ToString(),
                         IdContact = CONTACT_ID_3,
                         Type = (int)ContactInfoType.Email,
                         Data = "qqq3@test.ru",
@@ -480,7 +480,7 @@ namespace ASC.Mail.Tests
 
             var selector = new Selector<MailContact>(ServiceProvider)
                         .MatchAll(term)
-                        .Where(s => s.IdUser, TestUser.ID.ToString());
+                        .Where(s => s.IdUser, TestUser.Id.ToString());
 
             var success = factoryIndexer.TrySelectIds(s => selector, out List<int> ids);
 
@@ -500,7 +500,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailContact>(false, scope.ServiceProvider))
                 return;
@@ -514,7 +514,7 @@ namespace ASC.Mail.Tests
             {
                 Id = CONTACT_ID_1,
                 TenantId = CURRENT_TENANT,
-                IdUser = TestUser.ID.ToString(),
+                IdUser = TestUser.Id.ToString(),
                 Name = "Test Contact Name",
                 Type = (int)ContactType.Personal,
                 Description = "Some test description",
@@ -524,7 +524,7 @@ namespace ASC.Mail.Tests
                     {
                         Id = 1,
                         TenantId = CURRENT_TENANT,
-                        IdUser = TestUser.ID.ToString(),
+                        IdUser = TestUser.Id.ToString(),
                         IdContact = CONTACT_ID_1,
                         Type = (int)ContactInfoType.Phone,
                         Data = "+7999999997",
@@ -541,7 +541,7 @@ namespace ASC.Mail.Tests
             {
                 Id = CONTACT_ID_2,
                 TenantId = CURRENT_TENANT,
-                IdUser = TestUser.ID.ToString(),
+                IdUser = TestUser.Id.ToString(),
                 Name = "This is SPARTA",
                 Type = (int)ContactType.Personal,
                 Description = "Some test description",
@@ -551,7 +551,7 @@ namespace ASC.Mail.Tests
                     {
                         Id = 2,
                         TenantId = CURRENT_TENANT,
-                        IdUser = TestUser.ID.ToString(),
+                        IdUser = TestUser.Id.ToString(),
                         IdContact = CONTACT_ID_2,
                         Type = (int)ContactInfoType.Phone,
                         Data = "+7999999998",
@@ -568,7 +568,7 @@ namespace ASC.Mail.Tests
             {
                 Id = CONTACT_ID_3,
                 TenantId = CURRENT_TENANT,
-                IdUser = TestUser.ID.ToString(),
+                IdUser = TestUser.Id.ToString(),
                 Name = "This is TROY",
                 Type = (int)ContactType.Personal,
                 Description = "Troy is the best",
@@ -578,7 +578,7 @@ namespace ASC.Mail.Tests
                     {
                         Id = 2,
                         TenantId = CURRENT_TENANT,
-                        IdUser = TestUser.ID.ToString(),
+                        IdUser = TestUser.Id.ToString(),
                         IdContact = CONTACT_ID_3,
                         Type = (int)ContactInfoType.Phone,
                         Data = "+7999999999",
@@ -595,7 +595,7 @@ namespace ASC.Mail.Tests
 
             var selector = new Selector<MailContact>(ServiceProvider)
                         .MatchAll(term)
-                        .Where(s => s.IdUser, TestUser.ID.ToString());
+                        .Where(s => s.IdUser, TestUser.Id.ToString());
 
             var success = factoryIndexer.TrySelectIds(s => selector, out List<int> ids);
 
@@ -616,7 +616,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailContact>(false, scope.ServiceProvider))
                 return;
@@ -630,7 +630,7 @@ namespace ASC.Mail.Tests
             {
                 Id = CONTACT_ID_1,
                 TenantId = CURRENT_TENANT,
-                IdUser = TestUser.ID.ToString(),
+                IdUser = TestUser.Id.ToString(),
                 Name = "Test Contact Name",
                 Type = (int)ContactType.Personal,
                 Description = "Some test description",
@@ -640,7 +640,7 @@ namespace ASC.Mail.Tests
                     {
                         Id = 1,
                         TenantId = CURRENT_TENANT,
-                        IdUser = TestUser.ID.ToString(),
+                        IdUser = TestUser.Id.ToString(),
                         IdContact = CONTACT_ID_1,
                         Type = (int)ContactInfoType.Phone,
                         Data = "+7999999997",
@@ -657,7 +657,7 @@ namespace ASC.Mail.Tests
             {
                 Id = CONTACT_ID_2,
                 TenantId = CURRENT_TENANT,
-                IdUser = TestUser.ID.ToString(),
+                IdUser = TestUser.Id.ToString(),
                 Name = "This is SPARTA",
                 Type = (int)ContactType.Personal,
                 Description = "Some test description",
@@ -667,7 +667,7 @@ namespace ASC.Mail.Tests
                     {
                         Id = 2,
                         TenantId = CURRENT_TENANT,
-                        IdUser = TestUser.ID.ToString(),
+                        IdUser = TestUser.Id.ToString(),
                         IdContact = CONTACT_ID_2,
                         Type = (int)ContactInfoType.Phone,
                         Data = "+7999999998",
@@ -684,7 +684,7 @@ namespace ASC.Mail.Tests
             {
                 Id = CONTACT_ID_3,
                 TenantId = CURRENT_TENANT,
-                IdUser = TestUser.ID.ToString(),
+                IdUser = TestUser.Id.ToString(),
                 Name = "This is TROY",
                 Type = (int)ContactType.Personal,
                 Description = "Troy is the best",
@@ -694,7 +694,7 @@ namespace ASC.Mail.Tests
                     {
                         Id = 2,
                         TenantId = CURRENT_TENANT,
-                        IdUser = TestUser.ID.ToString(),
+                        IdUser = TestUser.Id.ToString(),
                         IdContact = CONTACT_ID_3,
                         Type = (int)ContactInfoType.Phone,
                         Data = "+7999999999",
@@ -711,7 +711,7 @@ namespace ASC.Mail.Tests
 
             var selector = new Selector<MailContact>(ServiceProvider)
                         .MatchAll(term)
-                        .Where(s => s.IdUser, TestUser.ID.ToString());
+                        .Where(s => s.IdUser, TestUser.Id.ToString());
 
             var success = factoryIndexer.TrySelectIds(s => selector, out List<int> ids);
 
