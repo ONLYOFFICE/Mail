@@ -34,7 +34,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Core\ASC.Mail.Core.csproj" />
-    <ProjectReference Include="..\Server\ASC.Mail.csproj" />
+    <!-- ASC.Mail sets AppendTargetFrameworkToOutputPath=false, so its net8.0/net9.0 builds share bin/obj.
+         Build a separate instance with per-TFM folders so each test TFM gets a matching ASC.Mail.dll. -->
+    <ProjectReference Include="..\Server\ASC.Mail.csproj" AdditionalProperties="AppendTargetFrameworkToOutputPath=true" />
   </ItemGroup>
 
   <ItemGroup>
