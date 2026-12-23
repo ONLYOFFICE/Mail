@@ -67,13 +67,13 @@ namespace ASC.Mail.Aggregator.Tests.Common.Utils
             SecurityContext securityContext, TenantManager tenantManager, ApiHelper apiHelper)
         {
             var admin = userManager.GetUsers()
-                .FirstOrDefault(u => u.IsAdmin(userManager)
+                .FirstOrDefault(u => userManager.IsDocSpaceAdmin(u)
                                   || u.IsOwner(tenantManager.GetCurrentTenant()));
 
             if (admin == null)
                 throw new Exception("Not found any db admin");
 
-            securityContext.AuthenticateMe(admin.ID);
+            securityContext.AuthenticateMe(admin.Id);
 
             var startDate = DateTime.Now;
 
@@ -88,7 +88,7 @@ namespace ASC.Mail.Aggregator.Tests.Common.Utils
                 "LastName" + GetRandomString(4),
                 "Isadmin123");
 
-            return userManager.SaveUserInfo(user);
+            return userManager.SaveUserInfo(user).GetAwaiter().GetResult();
         }
 
         public static string GetTestEmailAddress(string domain)

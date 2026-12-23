@@ -1,11 +1,11 @@
 ﻿using System.Threading.Tasks;
-using Xunit;
+using NUnit.Framework;
 
 namespace ASC.Mail.Tests.ControllerTests
 {
     public class FolderControllerTests : IntegrationTest
     {
-        [Fact]
+        [Test]
         public async Task GetFolders_withResponse()
         {
             // Arrange

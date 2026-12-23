@@ -1,6 +1,4 @@
-﻿using ASC.CRM;
-
-using Microsoft.AspNetCore.Mvc.Testing;
+﻿using Microsoft.AspNetCore.Mvc.Testing;
 
 using System;
 using System.Net.Http;
@@ -19,7 +17,7 @@ namespace ASC.Mail.Tests
 
         public IntegrationTest()
         {
-            var appFactory = new WebApplicationFactory<Startup>();
+            var appFactory = new WebApplicationFactory<Program>();
             //TODO: Replace real db to Fake inMemmory db
             //.WithWebHostBuilder(builder => {
             //    builder.ConfigureServices(services =>

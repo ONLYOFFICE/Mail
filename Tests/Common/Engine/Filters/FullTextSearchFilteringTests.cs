@@ -86,11 +86,11 @@ namespace ASC.Mail.Tests
             TestUser.Email = TestHelper.GetTestEmailAddress(DOMAIN);
 
             //вынести
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             var mailboxSettings = mailBoxSettingEngine.GetMailBoxSettings(DOMAIN);
 
-            var testMailboxes = mailboxSettings.ToMailboxList(TestUser.Email, PASSWORD, CURRENT_TENANT, TestUser.ID.ToString());
+            var testMailboxes = mailboxSettings.ToMailboxList(TestUser.Email, PASSWORD, CURRENT_TENANT, TestUser.Id.ToString());
 
             TestMailbox = testMailboxes.FirstOrDefault();
 
@@ -106,7 +106,7 @@ namespace ASC.Mail.Tests
         /*[TearDown]
                 public void CleanUp()
                 {
-                    if (TestUser == null || TestUser.ID == Guid.Empty)
+                    if (TestUser == null || TestUser.Id == Guid.Empty)
                         return;
 
                     using var scope = ServiceProvider.CreateScope();
@@ -119,19 +119,19 @@ namespace ASC.Mail.Tests
 
                     // Remove TestUser profile
                     var userManager = scope.ServiceProvider.GetService<UserManager>();
-                    userManager.DeleteUser(TestUser.ID);
+                    userManager.DeleteUser(TestUser.Id);
 
                     // Clear TestUser mail index
                     var factoryIndexer = scope.ServiceProvider.GetService<FactoryIndexer<MailMail>>();
 
                     var t = scope.ServiceProvider.GetService<MailMail>();
                     if (factoryIndexer.Support(t))
-                        factoryIndexer.Delete(s => s.Where(m => m.UserId, TestUser.ID.ToString()));
+                        factoryIndexer.Delete(s => s.Where(m => m.UserId, TestUser.Id.ToString()));
 
 
                     // Clear TestUser mail data
                     var mailGarbageEngine = scope.ServiceProvider.GetService<MailGarbageEngine>();
-                    mailGarbageEngine.ClearUserMail(TestUser.ID, tenantManager.GetCurrentTenant());
+                    mailGarbageEngine.ClearUserMail(TestUser.Id, tenantManager.GetCurrentTenant());
                 }*/
 
         [Test]
@@ -144,7 +144,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -172,7 +172,7 @@ namespace ASC.Mail.Tests
 
             var message = messageEngine.GetMessage(id, new MailMessageData.Options());
 
-            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail);
 
@@ -212,7 +212,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -241,7 +241,7 @@ namespace ASC.Mail.Tests
 
             var message = messageEngine.GetMessage(id, new MailMessageData.Options());
 
-            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail);
 
@@ -281,7 +281,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -307,7 +307,7 @@ namespace ASC.Mail.Tests
 
             var message = messageEngine.GetMessage(id, new MailMessageData.Options());
 
-            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail);
 
@@ -347,7 +347,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -373,7 +373,7 @@ namespace ASC.Mail.Tests
 
             var message = messageEngine.GetMessage(id, new MailMessageData.Options());
 
-            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail);
 
@@ -413,7 +413,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -439,7 +439,7 @@ namespace ASC.Mail.Tests
 
             var message = messageEngine.GetMessage(id, new MailMessageData.Options());
 
-            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail);
 
@@ -496,7 +496,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -522,7 +522,7 @@ namespace ASC.Mail.Tests
 
             var message = messageEngine.GetMessage(id, new MailMessageData.Options());
 
-            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail);
 
@@ -579,7 +579,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -606,7 +606,7 @@ namespace ASC.Mail.Tests
 
             var message = messageEngine.GetMessage(id, new MailMessageData.Options());
 
-            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail);
 
@@ -637,7 +637,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -665,7 +665,7 @@ namespace ASC.Mail.Tests
 
             var message = messageEngine.GetMessage(id, new MailMessageData.Options());
 
-            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail);
 
@@ -712,7 +712,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -740,7 +740,7 @@ namespace ASC.Mail.Tests
 
             var message = messageEngine.GetMessage(id, new MailMessageData.Options());
 
-            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail);
 
@@ -787,7 +787,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -833,12 +833,12 @@ namespace ASC.Mail.Tests
             Assert.Greater(id2, 0);
 
             var message = messageEngine.GetMessage(id, new MailMessageData.Options());
-            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail);
 
             var message2 = messageEngine.GetMessage(id2, new MailMessageData.Options());
-            var MailMail2 = message2.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail2 = message2.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail2);
 
@@ -872,7 +872,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -917,18 +917,18 @@ namespace ASC.Mail.Tests
             Assert.Greater(id2, 0);
 
             var message = messageEngine.GetMessage(id, new MailMessageData.Options());
-            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail);
 
             var message2 = messageEngine.GetMessage(id2, new MailMessageData.Options());
-            var MailMail2 = message2.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail2 = message2.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail2);
 
             var selector = new Selector<MailMail>(ServiceProvider)
                 .Where(m => m.WithCalendar, true)
-                .Where(r => r.UserId, TestUser.ID.ToString())
+                .Where(r => r.UserId, TestUser.Id.ToString())
                 .Sort(r => r.DateSent, true);
 
             var success = factoryIndexer.TrySelectIds(m => selector, out List<int> mailIds);
@@ -948,7 +948,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -1019,14 +1019,14 @@ namespace ASC.Mail.Tests
             {
                 var message = messageEngine.GetMessage(id, new MailMessageData.Options());
 
-                var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.ID);
+                var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
                 factoryIndexer.Index(MailMail);
             }
 
             var selector = new Selector<MailMail>(ServiceProvider)
                 .Where(r => r.Folder, (int)FolderType.Inbox)
-                .Where(r => r.UserId, TestUser.ID.ToString())
+                .Where(r => r.UserId, TestUser.Id.ToString())
                 .Sort(r => r.DateSent, sort_order == DefineConstants.ASCENDING);
 
             var success = factoryIndexer.TrySelectIds(m => selector, out List<int> mailIds);
@@ -1041,7 +1041,7 @@ namespace ASC.Mail.Tests
 
             selector1.Where(r => r.Folder, (int)FolderType.Inbox);
 
-            selector1.Where(r => r.UserId, TestUser.ID.ToString())
+            selector1.Where(r => r.UserId, TestUser.Id.ToString())
                 .Sort(r => r.DateSent, sort_order == DefineConstants.ASCENDING);
 
             success = factoryIndexer.TrySelectIds(m => selector1, out mailIds);
@@ -1058,7 +1058,7 @@ namespace ASC.Mail.Tests
             var selector2 = new Selector<MailMail>(ServiceProvider)
                 .Where(r => r.Folder, (int)FolderType.Inbox)
                 .Limit(index, max)
-                .Where(r => r.UserId, TestUser.ID.ToString())
+                .Where(r => r.UserId, TestUser.Id.ToString())
                 .Sort(r => r.DateSent, sort_order == DefineConstants.ASCENDING);
 
             success = factoryIndexer.TrySelectIds(m => selector2, out mailIds);
@@ -1073,7 +1073,7 @@ namespace ASC.Mail.Tests
             var selector3 = new Selector<MailMail>(ServiceProvider)
                 .Where(r => r.Folder, (int)FolderType.Inbox)
                 .Limit(index, max)
-                .Where(r => r.UserId, TestUser.ID.ToString())
+                .Where(r => r.UserId, TestUser.Id.ToString())
                 .Sort(r => r.DateSent, sort_order == DefineConstants.ASCENDING);
 
             success = factoryIndexer.TrySelectIds(m => selector3, out mailIds);
@@ -1109,7 +1109,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -1178,7 +1178,7 @@ namespace ASC.Mail.Tests
             {
                 var message = messageEngine.GetMessage(id, new MailMessageData.Options());
 
-                var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.ID);
+                var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
                 factoryIndexer.Index(MailMail);
             }
@@ -1226,7 +1226,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;
@@ -1301,23 +1301,23 @@ namespace ASC.Mail.Tests
             Assert.Greater(id3, 0);
 
             var message = messageEngine.GetMessage(id1, new MailMessageData.Options());
-            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail = message.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail);
 
             var message2 = messageEngine.GetMessage(id2, new MailMessageData.Options());
-            var MailMail2 = message2.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail2 = message2.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail2);
 
             var message3 = messageEngine.GetMessage(id3, new MailMessageData.Options());
-            var MailMail3 = message3.ToMailMail(CURRENT_TENANT, TestUser.ID);
+            var MailMail3 = message3.ToMailMail(CURRENT_TENANT, TestUser.Id);
 
             factoryIndexer.Index(MailMail3);
 
             var selectorOneTag = new Selector<MailMail>(ServiceProvider)
-                .InAll(r => r.Tags.Select(t => t.Id), tagIds2.ToArray())
-                .Where(r => r.UserId, TestUser.ID.ToString())
+                .InAll(r => r.Tags.Select(t => t.IdTag), tagIds2.ToArray())
+                .Where(r => r.UserId, TestUser.Id.ToString())
                 .Sort(r => r.DateSent, true);
 
             var success = factoryIndexer.TrySelectIds(m => selectorOneTag, out List<int> mailIds);
@@ -1329,8 +1329,8 @@ namespace ASC.Mail.Tests
             Assert.AreEqual(true, mailIds.All(id => ids.Contains(id)));
 
             var selectorTwoTags = new Selector<MailMail>(ServiceProvider)
-                .InAll(r => r.Tags.Select(t => t.Id), tagIds1.ToArray())
-                .Where(r => r.UserId, TestUser.ID.ToString())
+                .InAll(r => r.Tags.Select(t => t.IdTag), tagIds1.ToArray())
+                .Where(r => r.UserId, TestUser.Id.ToString())
                 .Sort(r => r.DateSent, true);
 
             success = factoryIndexer.TrySelectIds(m => selectorTwoTags, out mailIds);
@@ -1348,7 +1348,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             var testEngine = scope.ServiceProvider.GetService<TestEngine>();
 
@@ -1395,7 +1395,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(false, scope.ServiceProvider))
                 return;

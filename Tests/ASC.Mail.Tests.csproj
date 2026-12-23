@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFrameworks>net8.0;net9.0</TargetFrameworks>
 
     <IsPackable>false</IsPackable>
   </PropertyGroup>
@@ -20,20 +20,13 @@
 
   <ItemGroup>
     <PackageReference Include="AppLimit.CloudComputing.SharpBox" Version="1.2.0.1" />
-    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="6.0.0" />
-    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="6.0.0" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.33" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
     <PackageReference Include="Microsoft.SharePoint.Client" Version="14.0.4762.1000" />
-    <PackageReference Include="nunit" Version="3.13.2" />
-    <PackageReference Include="NUnit3TestAdapter" Version="4.1.0" />
-    <PackageReference Include="SixLabors.ImageSharp" Version="1.0.0" />
-    <PackageReference Include="xunit" Version="2.4.1" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="2.4.3">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
-    <PackageReference Include="Microsoft.AspNetCore.Hosting" Version="2.2.7" />
-    <PackageReference Include="coverlet.collector" Version="3.1.0">
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="5.2.0" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+    <PackageReference Include="coverlet.collector" Version="10.1.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
@@ -41,6 +34,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Core\ASC.Mail.Core.csproj" />
+    <!-- ASC.Mail sets AppendTargetFrameworkToOutputPath=false, so its net8.0/net9.0 builds share bin/obj.
+         Build a separate instance with per-TFM folders so each test TFM gets a matching ASC.Mail.dll. -->
+    <ProjectReference Include="..\Server\ASC.Mail.csproj" AdditionalProperties="AppendTargetFrameworkToOutputPath=true" />
   </ItemGroup>
 
   <ItemGroup>
@@ -53,10 +49,7 @@
     <Reference Include="ASC.Core.Common">
       <HintPath>..\redistributable\ASC.Core.Common.dll</HintPath>
     </Reference>
-    <Reference Include="ASC.CRM">
-      <HintPath>..\redistributable\ASC.CRM.dll</HintPath>
-    </Reference>
-    <Reference Include="ASC.Data.Reassigns">
+<Reference Include="ASC.Data.Reassigns">
       <HintPath>..\redistributable\ASC.Data.Reassigns.dll</HintPath>
     </Reference>
     <Reference Include="ASC.Data.Storage">

@@ -145,7 +145,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             var userFolderEngine = scope.ServiceProvider.GetService<UserFolderEngine>();
 
@@ -374,7 +374,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             var userFolderEngine = scope.ServiceProvider.GetService<UserFolderEngine>();
 

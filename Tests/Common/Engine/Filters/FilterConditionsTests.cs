@@ -33,6 +33,7 @@ using ASC.Mail.Extensions;
 using ASC.Mail.Models;
 
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging.Abstractions;
 
 using NUnit.Framework;
 
@@ -70,7 +71,7 @@ namespace ASC.Mail.Tests
 
             var mimeMessage = MailClient.ParseMimeMessage(fs);
 
-            MessageData = mimeMessage.CreateMailMessage(tenantManager, coreSettings,
+            MessageData = mimeMessage.CreateMailMessage(tenantManager, coreSettings, NullLogger.Instance,
                 -1, FolderType.Inbox, true, "--chain-id--", DateTime.UtcNow, "--stream-id--");
         }
 

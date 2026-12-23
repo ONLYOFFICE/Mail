@@ -55,7 +55,7 @@
 
 //            TestUser = TestHelper.CreateNewRandomEmployee();
 
-//            SecurityContext.AuthenticateMe(TestUser.ID);
+//            SecurityContext.AuthenticateMe(TestUser.Id);
 
 //            if (!SecurityContext.IsAuthenticated)
 //                throw new AuthenticationException();
@@ -64,14 +64,14 @@
 //        [TearDown]
 //        public void Cleanup()
 //        {
-//            if (TestUser == null || TestUser.ID == Guid.Empty)
+//            if (TestUser == null || TestUser.Id == Guid.Empty)
 //                return;
 
 //            SecurityContext.Logout();
 
 //            SecurityContext.AuthenticateMe(ASC.Core.Configuration.Constants.CoreSystem);
 
-//            CoreContext.UserManager.DeleteUser(TestUser.ID);
+//            CoreContext.UserManager.DeleteUser(TestUser.Id);
 
 //            SecurityContext.Logout();
 //        }
@@ -97,7 +97,7 @@
 //            var user = TestHelper.CreateNewRandomEmployee();
 
 //            Assert.NotNull(user);
-//            Assert.AreNotEqual(Guid.Empty, user.ID);
+//            Assert.AreNotEqual(Guid.Empty, user.Id);
 //        }
 //    }
 //}

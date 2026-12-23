@@ -84,11 +84,11 @@ namespace ASC.Mail.Tests
             TestUser.Email = TestHelper.GetTestEmailAddress(DOMAIN);
 
             //вынести
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             var mailboxSettings = mailBoxSettingEngine.GetMailBoxSettings(DOMAIN);
 
-            var testMailboxes = mailboxSettings.ToMailboxList(TestUser.Email, PASSWORD, CURRENT_TENANT, TestUser.ID.ToString());
+            var testMailboxes = mailboxSettings.ToMailboxList(TestUser.Email, PASSWORD, CURRENT_TENANT, TestUser.Id.ToString());
 
             TestMailbox = testMailboxes.FirstOrDefault();
 
@@ -101,7 +101,7 @@ namespace ASC.Mail.Tests
         /*[TearDown]
         public void CleanUp()
         {
-            if (TestUser == null || TestUser.ID == Guid.Empty)
+            if (TestUser == null || TestUser.Id == Guid.Empty)
                 return;
 
             using var scope = ServiceProvider.CreateScope();
@@ -114,7 +114,7 @@ namespace ASC.Mail.Tests
 
             // Remove TestUser profile
             var userManager = scope.ServiceProvider.GetService<UserManager>();
-            userManager.DeleteUser(TestUser.ID);
+            userManager.DeleteUser(TestUser.Id);
 
             // Clear TestUser mail index
             var factoryIndexer = scope.ServiceProvider.GetService<FactoryIndexer<MailMail>>();
@@ -122,7 +122,7 @@ namespace ASC.Mail.Tests
 
             // Clear TestUser mail data
             var mailGarbageEngine = scope.ServiceProvider.GetService<MailGarbageEngine>();
-            mailGarbageEngine.ClearUserMail(TestUser.ID, tenantManager.GetCurrentTenant());
+            mailGarbageEngine.ClearUserMail(TestUser.Id, tenantManager.GetCurrentTenant());
         }*/
 
         [Test]
@@ -135,7 +135,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(true, scope.ServiceProvider))
                 return;
@@ -190,7 +190,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(true, scope.ServiceProvider))
                 return;
@@ -245,7 +245,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(true, scope.ServiceProvider))
                 return;
@@ -300,7 +300,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(true, scope.ServiceProvider))
                 return;
@@ -355,7 +355,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(true, scope.ServiceProvider))
                 return;
@@ -410,7 +410,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(true, scope.ServiceProvider))
                 return;
@@ -465,7 +465,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(true, scope.ServiceProvider))
                 return;
@@ -521,7 +521,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(true, scope.ServiceProvider))
                 return;
@@ -577,7 +577,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(true, scope.ServiceProvider))
                 return;
@@ -632,7 +632,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(true, scope.ServiceProvider))
                 return;
@@ -687,7 +687,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(true, scope.ServiceProvider))
                 return;
@@ -753,7 +753,7 @@ namespace ASC.Mail.Tests
             var securityContext = scope.ServiceProvider.GetService<SecurityContext>();
 
             tenantManager.SetCurrentTenant(CURRENT_TENANT);
-            securityContext.AuthenticateMe(TestUser.ID);
+            securityContext.AuthenticateMe(TestUser.Id);
 
             if (!TestHelper.IgnoreIfFullTextSearch<MailMail>(true, scope.ServiceProvider))
                 return;

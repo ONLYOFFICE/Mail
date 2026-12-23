@@ -1,6 +1,5 @@
 ﻿using ASC.Common;
 using ASC.Common.Caching;
-using ASC.Common.Mapping;
 using ASC.Core;
 using ASC.Core.Common.EF;
 using ASC.Core.Common.EF.Context;
@@ -8,12 +7,14 @@ using ASC.Core.Tenants;
 using ASC.Core.Users;
 using ASC.Mail.Aggregator.Tests.Common.Utils;
 using ASC.Mail.Core.Engine;
+using ASC.Mail.Core.Extensions;
 using ASC.Mail.Core.Search;
 using ASC.Mail.Models;
 using ASC.Mail.Utils;
 
 using Autofac.Extensions.DependencyInjection;
 
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -82,8 +83,8 @@ namespace ASC.Mail.Tests
                     diHelper.TryAdd<MailTestsScope>();
                     diHelper.TryAdd<FactoryIndexerMailMail>();
                     diHelper.TryAdd<FactoryIndexerMailContact>();
-                    diHelper.TryAdd(typeof(ICacheNotify<>), typeof(KafkaCache<>));
-                    services.AddAutoMapper(Assembly.GetAssembly(typeof(MappingProfile)));
+                    diHelper.TryAdd(typeof(ICacheNotify<>), typeof(KafkaCacheNotify<>));
+                    services.AddAutoMapper(MailHostExtensions.GetAutoMapperProfileAssemblies());
                 })
                 .Build();
 
@@ -99,8 +100,8 @@ namespace ASC.Mail.Tests
         [OneTimeTearDown]
         public void DropDb()
         {
-            var context = Scope.ServiceProvider.GetService<DbContextManager<TenantDbContext>>();
-            context.Value.Database.EnsureDeleted();
+            using var context = Scope.ServiceProvider.GetService<IDbContextFactory<TenantDbContext>>().CreateDbContext();
+            context.Database.EnsureDeleted();
         }
 
         private void Migrate(IServiceProvider serviceProvider, string testAssembly = null)
@@ -114,8 +115,8 @@ namespace ASC.Mail.Tests
                 configuration["testAssembly"] = testAssembly;
             }
 
-            using var db = scope.ServiceProvider.GetService<DbContextManager<UserDbContext>>();
-            db.Value.Migrate();
+            using var db = scope.ServiceProvider.GetService<IDbContextFactory<UserDbContext>>().CreateDbContext();
+            db.Database.Migrate();
         }
     }
 
@@ -188,8 +189,8 @@ namespace ASC.Mail.Tests
                     diHelper.TryAdd<MailTestsScope>();
                     diHelper.TryAdd<FactoryIndexerMailMail>();
                     diHelper.TryAdd<FactoryIndexerMailContact>();
-                    diHelper.TryAdd(typeof(ICacheNotify<>), typeof(KafkaCache<>));
-                    services.AddAutoMapper(Assembly.GetAssembly(typeof(MappingProfile)));
+                    diHelper.TryAdd(typeof(ICacheNotify<>), typeof(KafkaCacheNotify<>));
+                    services.AddAutoMapper(MailHostExtensions.GetAutoMapperProfileAssemblies());
                 })
                 .Build();
 
@@ -214,7 +215,7 @@ namespace ASC.Mail.Tests
             TestUser.Email = TestHelper.GetTestEmailAddress(DOMAIN);
 
             var mailboxSettings = mailBoxSettingEngine.GetMailBoxSettings(DOMAIN);
-            var testMailboxes = mailboxSettings.ToMailboxList(TestUser.Email, PASSWORD, CURRENT_TENANT, TestUser.ID.ToString());
+            var testMailboxes = mailboxSettings.ToMailboxList(TestUser.Email, PASSWORD, CURRENT_TENANT, TestUser.Id.ToString());
 
             TestMailbox = testMailboxes.FirstOrDefault();
 
